@@ -273,7 +273,7 @@ textarea:focus-visible {
   z-index: -1;
 }
 .hero-photo {
-  background-image: url("https://images.unsplash.com/photo-1603569283847-aa295f0d016a?auto=format&fit=crop&w=2200&q=90");
+  background-image: url("/images/hero-banner.jpg");
   background-position: center 48%;
   background-size: cover;
   transform: scale(1.015);
@@ -347,7 +347,6 @@ textarea:focus-visible {
   line-height: 1.75;
 }
 .hero-cta {
-  background-image: url("https://images.unsplash.com/photo-1603569283847-aa295f0d016a?auto=format&fit=crop&w=2200&q=90");
   min-height: 47px;
   display: inline-flex;
   align-items: center;

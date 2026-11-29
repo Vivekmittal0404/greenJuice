@@ -1935,7 +1935,7 @@ export default function Storefront() {
         <div
           className="hero-photo"
           role="img"
-          aria-label="Freshly pressed cold-pressed juices and botanicals"
+          aria-label="Freshly harvested juice fruits, tender coconut, sugarcane, and botanicals"
         />
         <div className="hero-wash" />
         <div className="hero-content">
