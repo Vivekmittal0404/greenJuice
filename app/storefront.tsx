@@ -3182,7 +3182,7 @@ export default function Storefront() {
 
                 <p className="cart-delivery-note">
                   <Snowflake size={15} aria-hidden="true" /> Guaranteed fresh
-                  cold delivery across all areas in Bhiwani only.
+                  delivery across all areas in Bhiwani only.
                 </p>
 
                 <form className="checkout-form" onSubmit={submitOrder}>
@@ -3415,7 +3415,7 @@ export default function Storefront() {
                     }
                   >
                     {isSubmitting ? (
-                      "Preparing your cold order..."
+                      "Preparing your order..."
                     ) : (
                       <>
                         {paymentMethod === "razorpay"
