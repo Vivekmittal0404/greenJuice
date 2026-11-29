@@ -17,7 +17,6 @@ export default function InstallPrompt() {
   const [isVisible, setIsVisible] = useState(false);
   const [isIOS, setIsIOS] = useState(false);
   const [showIOSInstructions, setShowIOSInstructions] = useState(false);
-  const [isInstalled, setIsInstalled] = useState(false);
   const deferredPromptRef = useRef<BeforeInstallPromptEvent | null>(null);
 
   useEffect(() => {
@@ -29,96 +28,86 @@ export default function InstallPrompt() {
         .catch((err) => console.debug("JuiceWala PWA SW registration error:", err));
     }
 
-    // 2. Check installation eligibility after initial mount
-    const checkTimer = setTimeout(() => {
-      const isStandalone =
-        window.matchMedia("(display-mode: standalone)").matches ||
-        (window.navigator as unknown as { standalone?: boolean }).standalone === true ||
-        document.referrer.includes("android-app://");
-
-      if (isStandalone) {
-        setIsInstalled(true);
-        return;
+    // 2. Clear any legacy persistent installation flag so uninstalled users can re-install
+    try {
+      if (localStorage.getItem("juicewala_pwa_installed")) {
+        localStorage.removeItem("juicewala_pwa_installed");
       }
+    } catch {}
 
+    // 3. Helper to check dismissal status
+    const isDismissed = () => {
       try {
-        const previouslyInstalled = localStorage.getItem("juicewala_pwa_installed");
-        if (previouslyInstalled === "true") {
-          setIsInstalled(true);
-          return;
+        if (sessionStorage.getItem("juicewala_pwa_session_dismissed") === "true") {
+          return true;
         }
-
-        // Check session dismissal
-        const sessionDismissed = sessionStorage.getItem("juicewala_pwa_session_dismissed");
-        if (sessionDismissed === "true") {
-          return;
+        if (sessionStorage.getItem("juicewala_pwa_session_installed") === "true") {
+          return true;
         }
-
-        // Check 3-day cooldown dismissal
         const dismissedTimestamp = localStorage.getItem("juicewala_pwa_dismissed");
         if (dismissedTimestamp) {
           const elapsed = Date.now() - parseInt(dismissedTimestamp, 10);
           const THREE_DAYS_MS = 3 * 24 * 60 * 60 * 1000;
           if (!isNaN(elapsed) && elapsed < THREE_DAYS_MS) {
-            return;
+            return true;
           }
         }
-      } catch {
-        // Storage access restricted; proceed gracefully
-      }
+      } catch {}
+      return false;
+    };
 
-      // Detect iOS device
-      const userAgent = window.navigator.userAgent.toLowerCase();
-      const isIOSDevice =
-        /iphone|ipad|ipod/.test(userAgent) &&
-        !(window as unknown as { MSStream?: unknown }).MSStream;
+    // 4. Check if currently running in standalone mode (actively open as an installed app)
+    const isStandalone =
+      window.matchMedia("(display-mode: standalone)").matches ||
+      (window.navigator as unknown as { standalone?: boolean }).standalone === true ||
+      document.referrer.includes("android-app://");
 
-      setIsIOS(isIOSDevice);
+    if (isStandalone) {
+      return;
+    }
 
-      // On iOS Safari, show prompt after initial delay
-      if (isIOSDevice) {
-        setIsVisible(true);
-      }
-    }, 1800);
+    // 5. Detect iOS device
+    const userAgent = window.navigator.userAgent.toLowerCase();
+    const isIOSDevice =
+      /iphone|ipad|ipod/.test(userAgent) &&
+      !(window as unknown as { MSStream?: unknown }).MSStream;
 
-    // 3. Handle beforeinstallprompt (Android / Chrome / Edge)
+    // 6. Handle beforeinstallprompt (Android / Chrome / Edge)
+    // Whenever an app is not installed (or after it is uninstalled), the browser fires this event.
     const handleBeforeInstallPrompt = (e: Event) => {
       e.preventDefault();
       deferredPromptRef.current = e as BeforeInstallPromptEvent;
 
-      try {
-        if (
-          sessionStorage.getItem("juicewala_pwa_session_dismissed") === "true" ||
-          localStorage.getItem("juicewala_pwa_installed") === "true"
-        ) {
-          return;
-        }
-        const dismissedTimestamp = localStorage.getItem("juicewala_pwa_dismissed");
-        if (dismissedTimestamp) {
-          const elapsed = Date.now() - parseInt(dismissedTimestamp, 10);
-          if (!isNaN(elapsed) && elapsed < 3 * 24 * 60 * 60 * 1000) {
-            return;
-          }
-        }
-      } catch {}
+      if (isDismissed()) {
+        return;
+      }
 
       setTimeout(() => {
         setIsVisible(true);
       }, 1600);
     };
 
-    // 4. Handle appinstalled event
+    // 7. Handle appinstalled event
     const handleAppInstalled = () => {
       setIsVisible(false);
-      setIsInstalled(true);
       try {
-        localStorage.setItem("juicewala_pwa_installed", "true");
+        sessionStorage.setItem("juicewala_pwa_session_installed", "true");
       } catch {}
       deferredPromptRef.current = null;
     };
 
     window.addEventListener("beforeinstallprompt", handleBeforeInstallPrompt);
     window.addEventListener("appinstalled", handleAppInstalled);
+
+    // 8. For iOS Safari (which doesn't support beforeinstallprompt)
+    const checkTimer = setTimeout(() => {
+      if (isIOSDevice) {
+        setIsIOS(true);
+        if (!isStandalone && !isDismissed()) {
+          setIsVisible(true);
+        }
+      }
+    }, 1800);
 
     return () => {
       clearTimeout(checkTimer);
@@ -148,9 +137,8 @@ export default function InstallPrompt() {
         const choice = await promptEvent.userChoice;
         if (choice.outcome === "accepted") {
           setIsVisible(false);
-          setIsInstalled(true);
           try {
-            localStorage.setItem("juicewala_pwa_installed", "true");
+            sessionStorage.setItem("juicewala_pwa_session_installed", "true");
           } catch {}
         } else {
           handleDismiss();
@@ -165,7 +153,7 @@ export default function InstallPrompt() {
     }
   };
 
-  if (isInstalled || !isVisible) {
+  if (!isVisible) {
     return null;
   }
 

@@ -23,7 +23,7 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.juicewala.shop"),
   title: {
-    default: "JuiceWala | 100% Raw Packed Juices (juicewala.shop)",
+    default: "JuiceWala | 100% Raw Juices",
     template: "%s | JuiceWala",
   },
   description:
@@ -58,7 +58,7 @@ export const metadata: Metadata = {
     canonical: "https://www.juicewala.shop",
   },
   openGraph: {
-    title: "JuiceWala (juicewala) | 100% Raw Packed Juices",
+    title: "JuiceWala | 100% Raw Juices",
     description:
       "Order 100% pure, raw, and fresh juices online from JuiceWala (juicewala / juice wala / जूसवाला). Zero added water, sugar, or preservatives. Fast delivery in Bhiwani.",
     url: "https://www.juicewala.shop",
@@ -76,7 +76,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary",
-    title: "JuiceWala (juicewala) | 100% Raw Packed Juices",
+    title: "JuiceWala | 100% Raw Juices",
     description:
       "Order 100% pure, raw, and fresh juices online from JuiceWala (juicewala / juice wala / जूसवाला). Fast doorstep delivery in Bhiwani.",
     images: ["/icon-512.png"],
