@@ -289,7 +289,7 @@ export const products: Product[] = [
   //   hoverNote:
   //     "No water added. 100% pure cold-pressed herbs, amla, and greens.",
   //   tag: "Flagship Favorite",
-  //   volume: "300 ml",
+  //   volume: "",
   // },
   {
     id: "sweet-lime",
@@ -327,7 +327,7 @@ export const products: Product[] = [
     hoverNote:
       "Zero Water. Freshly prepared with juicy sweet limes for a naturally sweet and refreshing taste.",
     tag: "Crowd Favorite",
-    volume: "300 ml",
+    volume: "",
   },
   // {
   //   id: "celery-detox",
@@ -366,7 +366,7 @@ export const products: Product[] = [
   //   hoverNote:
   //     "Pure organic celery & green apple. Zero pasteurization, living enzymes.",
   //   tag: "Detox Ritual",
-  //   volume: "300 ml Glass Bottle",
+  //   volume: " Glass Bottle",
   // },
   {
     id: "ruby-roots",
@@ -392,13 +392,13 @@ export const products: Product[] = [
       vitaminC: "95% RDA",
       sugar: "0g Added Sugar",
     },
-    price: 30,
+    price: 40,
     image:
       "https://images.unsplash.com/photo-1597748770074-fe9655bb0522?auto=format&fit=crop&w=900&q=85",
     color: "#8c1b33",
     hoverNote: "100% raw roots to boost your blood flow and stamina.",
     tag: "Workout Fuel",
-    volume: "300 ml",
+    volume: "",
   },
   // {
   //   id: "valencia-orange",
@@ -437,7 +437,7 @@ export const products: Product[] = [
   //   hoverNote:
   //     "Raw Valencia oranges with high-potency turmeric. 100% pure citrus.",
   //   tag: "Immunity Shield",
-  //   volume: "300 ml Glass Bottle",
+  //   volume: " Glass Bottle",
   // },
   {
     id: "pomegranate-pure",
@@ -473,7 +473,7 @@ export const products: Product[] = [
     hoverNote:
       "Over 1.2 kg of ruby pomegranates per bottle. Rich in punicalagins.",
     tag: "Antioxidant King",
-    volume: "300 ml",
+    volume: "",
   },
   {
     id: "sugarcane-pure",
@@ -512,7 +512,7 @@ export const products: Product[] = [
     hoverNote:
       "100% natural fresh sugarcane juice with ginger, mint, and lemon. No water added.",
     tag: "Natural Energy",
-    volume: "300 ml",
+    volume: "",
   },
   {
     id: "coconut-water",
@@ -547,7 +547,7 @@ export const products: Product[] = [
     hoverNote:
       "100% natural tender coconut water straight from fresh green coconuts. Zero added sugar or water.",
     tag: "Pure Hydration",
-    volume: "300 ml",
+    volume: "",
   },
   {
     id: "banana-shake",
@@ -588,7 +588,7 @@ export const products: Product[] = [
     hoverNote:
       "Creamy fresh banana shake blended with cold milk and green cardamom. Rich in natural potassium.",
     tag: "Power Shake",
-    volume: "300 ml",
+    volume: "",
   },
   {
     id: "papaya-shake",
@@ -629,7 +629,7 @@ export const products: Product[] = [
     hoverNote:
       "Sweet ripe papaya blended with cold milk. Soothes digestion with natural papain enzymes.",
     tag: "Gut Healer",
-    volume: "300 ml",
+    volume: "",
   },
   {
     id: "mosambi-pineapple-mix",
@@ -670,7 +670,7 @@ export const products: Product[] = [
     hoverNote:
       "Fresh mosambi and pineapple pressed together with black salt. Pure sweet-tangy refreshment.",
     tag: "Classic Duo",
-    volume: "300 ml",
+    volume: "",
   },
   {
     id: "mosambi-pineapple-anar-mix",
@@ -710,7 +710,7 @@ export const products: Product[] = [
     hoverNote:
       "Royal mix of pomegranate, mosambi, and pineapple. 100% pure whole fruits, zero added water.",
     tag: "Antioxidant Powerhouse",
-    volume: "300 ml",
+    volume: "",
   },
   {
     id: "banana-papaya-mix",
@@ -750,7 +750,7 @@ export const products: Product[] = [
     hoverNote:
       "Bananas and sweet papaya blended with chilled milk. Nutritious, filling, and gentle on the gut.",
     tag: "Dual Energy",
-    volume: "300 ml",
+    volume: "",
   },
   // {
   //   id: "watermelon-mint",
@@ -788,7 +788,7 @@ export const products: Product[] = [
   //   hoverNote:
   //     "Pure watermelon, mint and chia. Ultimate natural thirst quencher.",
   //   tag: "Ultimate Hydration",
-  //   volume: "300 ml Glass Bottle",
+  //   volume: " Glass Bottle",
   // },
   // {
   //   id: "golden-glow",
@@ -827,7 +827,7 @@ export const products: Product[] = [
   //   color: "#df8018",
   //   hoverNote: "Packed with beta-carotene, lutein and fiery ginger. 100% raw.",
   //   tag: "Skin & Eyes",
-  //   volume: "300 ml Glass Bottle",
+  //   volume: " Glass Bottle",
   // },
   // {
   //   id: "coconut-aloe",
@@ -866,7 +866,7 @@ export const products: Product[] = [
   //   hoverNote:
   //     "Raw tender coconut water & aloe vera. Natural isotonic balance.",
   //   tag: "Gut Soother",
-  //   volume: "300 ml Glass Bottle",
+  //   volume: " Glass Bottle",
   // },
   // {
   //   id: "pineapple-digest",
@@ -904,7 +904,7 @@ export const products: Product[] = [
   //   color: "#d69f16",
   //   hoverNote: "High in live bromelain enzymes for optimal gut digestion.",
   //   tag: "Digestive Hero",
-  //   volume: "300 ml Glass Bottle",
+  //   volume: " Glass Bottle",
   // },
   // {
   //   id: "ginger-immunity-shot",
@@ -981,7 +981,7 @@ export const products: Product[] = [
   //   color: "#4f2247",
   //   hoverNote: "Low glycemic botanical blend. Wild forest jamun and amla.",
   //   tag: "Metabolic Care",
-  //   volume: "300 ml Glass Bottle",
+  //   volume: " Glass Bottle",
   // },
 ];
 
